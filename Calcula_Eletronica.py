@@ -78,8 +78,8 @@ while continuar:
     print("4 - Calcula código de cores")
     opcao = input("Digite o número da opção desejada: ")
     if opcao == "0":
-        continuar = False
         print("Encerrando a calculadora eletrônica. Até logo!")
+        break
     elif opcao == "1":
         print("Escolha uma opção:")
         print("1 - Tensão")
