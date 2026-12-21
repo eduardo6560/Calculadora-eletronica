@@ -66,8 +66,8 @@ def divisor_de_tensao():
 
 from cores_para_resistores import codigo_de_cores
 
-opção = True
-while opção:
+continuar = True
+while continuar:
 
     #opções do menu principal:
     print("Escolha uma opção:")
@@ -111,10 +111,10 @@ while opção:
     print("Deseja realizar outra operação? (s/n)")
     resposta = input().strip().lower()
     if resposta == "n":
-        opção = False
+        continuar = False
         print("Encerrando a calculadora eletrônica. Até logo!")
     elif resposta == "s":
         print("Reiniciando a calculadora eletrônica...")
     else:
         print("Opção inválida. Encerrando a calculadora eletrônica.")
-        opção = False
+        continuar = False
