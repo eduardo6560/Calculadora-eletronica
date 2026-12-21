@@ -71,12 +71,16 @@ while continuar:
 
     #opções do menu principal:
     print("Escolha uma opção:")
+    print("0 - Sair")
     print("1 - Calcula Lei de Ohm")
     print("2 - Calcula resistor para LED")
     print("3 - Calcula divisor de tensão")
     print("4 - Calcula código de cores")
     opcao = input("Digite o número da opção desejada: ")
-    if opcao == "1":
+    if opcao == "0":
+        continuar = False
+        print("Encerrando a calculadora eletrônica. Até logo!")
+    elif opcao == "1":
         print("Escolha uma opção:")
         print("1 - Tensão")
         print("2 - Corrente")
