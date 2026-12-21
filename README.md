@@ -6,7 +6,7 @@ Calculadora de terminal em Python, criada para praticar programação e eletrôn
 - Lei de Ohm (tensão, corrente e resistência)
 - Resistor para LED
 - Divisor de tensão
-- Código de cores de resistores (3 faixas)
+- Código de cores de resistores (3 a 6 faixas)
 
 ## Como executar
 ```
@@ -18,4 +18,3 @@ Funções, validação de entradas e conversão de unidades.
 
 ## Próximos passos
 - Menu em loop com opção de sair
-- Faixas dourada e prata
