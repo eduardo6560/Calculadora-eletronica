@@ -1,6 +1,6 @@
 # Calculadora Eletrônica
 
-Calculadora de terminal em Python, criada para praticar programação e eletrônica.
+Calculadora de terminal em Python para cálculos básicos de eletrônica.
 
 ## Funções
 - Lei de Ohm (tensão, corrente e resistência)
@@ -9,12 +9,8 @@ Calculadora de terminal em Python, criada para praticar programação e eletrôn
 - Código de cores de resistores (3 a 6 faixas)
 
 ## Como executar
+Deixe os arquivos `Calcula_Eletronica.py` e `cores_para_resistores.py` na mesma pasta e execute:
+
 ```
 python Calcula_Eletronica.py
 ```
-
-## O que aprendi
-Funções, validação de entradas e conversão de unidades.
-
-## Próximos passos
-- Menu em loop com opção de sair
