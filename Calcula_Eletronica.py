@@ -10,12 +10,9 @@ def ler_positivo(mensagem):
         except ValueError:
             print("Isso não é um número.")
 
-
-
-
 #Calcula Lei de Ohm:
 
-#tenção (V, em volts — V)
+#tensão (V, em volts — V)
 def calcular_tensao(r, i):
     v = r * i
     return v
@@ -69,41 +66,55 @@ def divisor_de_tensao():
 
 from cores_para_resistores import codigo_de_cores
 
-#opções do menu principal:
-print("Escolha uma opção:")
-print("1 - Calcula Lei de Ohm")
-print("2 - Calcula resistor para LED")
-print("3 - Calcula divisor de tensão")
-print("4 - Calcula código de cores")
-opcao = input("Digite o número da opção desejada: ")
-if opcao == "1":
+opção = True
+while opção:
+
+    #opções do menu principal:
     print("Escolha uma opção:")
-    print("1 - Tensão")
-    print("2 - Corrente")
-    print("3 - Resistência")
+    print("1 - Calcula Lei de Ohm")
+    print("2 - Calcula resistor para LED")
+    print("3 - Calcula divisor de tensão")
+    print("4 - Calcula código de cores")
     opcao = input("Digite o número da opção desejada: ")
     if opcao == "1":
-        r = ler_positivo("Digite a resistência (em ohms): ")
-        i = ler_positivo("Digite a corrente (em amperes): ")
-        v = calcular_tensao(r, i)
-        print(f"A tensão é: {v:.2f} volts")
+        print("Escolha uma opção:")
+        print("1 - Tensão")
+        print("2 - Corrente")
+        print("3 - Resistência")
+        opcao = input("Digite o número da opção desejada: ")
+        if opcao == "1":
+            r = ler_positivo("Digite a resistência (em ohms): ")
+            i = ler_positivo("Digite a corrente (em amperes): ")
+            v = calcular_tensao(r, i)
+            print(f"A tensão é: {v:.2f} volts")
+        elif opcao == "2":
+            v = ler_positivo("Digite a tensão (em volts): ")
+            r = ler_positivo("Digite a resistência (em ohms): ")
+            i = calcular_corrente(v, r)
+            print(f"A corrente é: {i * 1000:.2f} mA")
+        elif opcao == "3":
+            v = ler_positivo("Digite a tensão (em volts): ")
+            i = ler_positivo("Digite a corrente (em amperes): ")
+            r = calcular_resistencia(v, i)
+            print(f"A resistência é: {r:.2f} ohms")
+        else:
+            print("Opção inválida. Tente novamente.")
     elif opcao == "2":
-        v = ler_positivo("Digite a tensão (em volts): ")
-        r = ler_positivo("Digite a resistência (em ohms): ")
-        i = calcular_corrente(v, r)
-        print(f"A corrente é: {i * 1000:.2f} mA")
+        resistor_para_LED()
     elif opcao == "3":
-        v = ler_positivo("Digite a tensão (em volts): ")
-        i = ler_positivo("Digite a corrente (em amperes): ")
-        r = calcular_resistencia(v, i)
-        print(f"A resistência é: {r:.2f} ohms")
+        divisor_de_tensao()
+    elif opcao == "4":
+        codigo_de_cores()
     else:
         print("Opção inválida. Tente novamente.")
-elif opcao == "2":
-    resistor_para_LED()
-elif opcao == "3":
-    divisor_de_tensao()
-elif opcao == "4":
-    codigo_de_cores()
-else:
-    print("Opção inválida. Tente novamente.")
+
+    print("Deseja realizar outra operação? (s/n)")
+    resposta = input().strip().lower()
+    if resposta == "n":
+        opção = False
+        print("Encerrando a calculadora eletrônica. Até logo!")
+    elif resposta == "s":
+        print("Reiniciando a calculadora eletrônica...")
+    else:
+        print("Opção inválida. Encerrando a calculadora eletrônica.")
+        opção = False
